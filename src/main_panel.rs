@@ -12,11 +12,10 @@ pub mod input;
 pub mod summary;
 
 use crate::dialogs::DialogState;
-use crate::message::{CopyFeedback, render_processing_indicator};
+use crate::message::CopyFeedback;
 use crate::message_list::{self, MessageListState};
 use crate::traits::{
-    JsonSummaryView, MessageView, ModelCatalog, ProcessingState, ProviderInfo, SessionView,
-    UiActions, WorkspaceList,
+    ModelCatalog, ProcessingState, ProviderInfo, SessionView, UiActions, WorkspaceList,
 };
 
 pub struct MainPanelState {
@@ -64,7 +63,7 @@ pub fn render(
     workspaces: Option<&dyn WorkspaceList>,
     actions: &mut dyn UiActions,
     message_state: &mut MessageListState,
-    dialog_state: &mut DialogState,
+    _dialog_state: &mut DialogState,
     panel_state: &mut MainPanelState,
     markdown_cache: &mut MarkdownCache,
     copy_feedback: &mut CopyFeedback,
@@ -152,12 +151,6 @@ pub fn render(
 
     render_panel_separator(&mut body_ui, content_width);
     clamp_content_width(&mut body_ui, content_width);
-
-    let input_hint = if is_processing {
-        "This chat is processing...".to_string()
-    } else {
-        format!("Type your message to {}...", provider.display_name())
-    };
 
     input::render_input_area(
         &mut body_ui,

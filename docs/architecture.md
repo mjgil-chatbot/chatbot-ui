@@ -9,6 +9,8 @@
 - `src/message_list.rs` virtualizes the chat transcript and creates one row UI per visible message.
 - `src/message.rs` renders each message shell, including author chrome, timestamps, copy actions, and assistant markdown delegation.
 - Assistant markdown is rendered through the repo-owned `the-markdown-commons` dependency so parsing and rich-text behavior stay consistent across surfaces.
+- The transcript parser tracks activity blocks separately from assistant Markdown. The shared Markdown fence and prose APIs preserve the original code and link targets while the UI lays out only the visible blocks.
+- The message-list pager uses checked-in Rust generated from [the Dafny paging model](../proof/Paging.dfy). The native wrapper converts the verified bounded result into ranges consumed by the egui list.
 
 ## Selection Behavior
 

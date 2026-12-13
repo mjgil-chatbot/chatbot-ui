@@ -9,7 +9,9 @@ binary or own provider credentials and persistence.
 
 Place `the-markdown-commons` beside this checkout; Cargo uses the sibling path.
 The historical vendored copy is retained as source material, but the package's
-active dependency is the sibling crate.
+active dependency is the sibling crate. The transcript renderer requires
+`MarkdownFence`, `map_markdown_prose` and `render_wrapped_code`. The verified
+sibling revision is `72f7e018597c0f29f8fa8989a3cb784bf6a6956f`.
 
 ```bash
 cargo build --release --locked
@@ -20,6 +22,10 @@ Assistant markdown is delegated to the shared renderer. Message-list
 virtualization, selectable text, copy actions, and hover/link behavior are
 implemented in `src/message_list.rs` and `src/message.rs`. See
 [architecture](docs/architecture.md) for the rendering boundary.
+
+The `test-support` feature exposes host integration fixtures and counters.
+With Dafny 4.11.0, run `tools/verify-pagination.sh` to compare the checked-in
+Rust pager to its source proof.
 
 ## Retained renderer tests
 

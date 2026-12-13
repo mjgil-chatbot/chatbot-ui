@@ -1,9 +1,8 @@
 //! Chat input field with history and slash commands.
 
 use eframe::egui;
-use eframe::egui::TextBuffer as _;
 
-use crate::traits::{SlashCommandSource, UiActions};
+use crate::traits::UiActions;
 
 const MAIN_CHAT_INPUT_ID: &str = "main_chat_input";
 
@@ -47,7 +46,6 @@ pub fn render_input_area(
     is_processing: bool,
 ) -> InputAreaSnapshot {
     let available_width = ui.available_width();
-    let can_stop = !is_processing;
 
     let inline_button_width = 70.0;
     let inline_button_gap = ui.spacing().item_spacing.x * 0.5;
@@ -69,13 +67,7 @@ pub fn render_input_area(
                 if can_render_inline {
                     let text_width =
                         (available_width - inline_button_width - inline_button_gap).max(0.0);
-                    let text_edit_response = render_text_edit(
-                        ui,
-                        input_text,
-                        should_focus_input,
-                        text_width,
-                        &hint_text,
-                    );
+                    render_text_edit(ui, input_text, should_focus_input, text_width, &hint_text);
 
                     ui.add_enabled_ui(!is_processing && submit_enabled, |ui| {
                         if ui
@@ -87,7 +79,7 @@ pub fn render_input_area(
                         }
                     });
                 } else {
-                    let text_edit_response = render_text_edit(
+                    render_text_edit(
                         ui,
                         input_text,
                         should_focus_input,
@@ -145,7 +137,7 @@ fn render_text_edit(
 
 pub fn handle_global_input(
     ctx: &egui::Context,
-    input_text: &str,
+    _input_text: &str,
     submit_enabled: bool,
     submit_fn: impl FnOnce(),
 ) {

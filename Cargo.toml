@@ -6,13 +6,17 @@ description = "Standalone egui UI for the chatbot application"
 license = "0BSD"
 readme = "README.md"
 
+[features]
+test-support = []
+
 [dependencies]
+dafny-runtime = "=0.3.1"
 egui = "0.29"
 eframe = "0.29"
 chrono = { version = "0.4", features = ["serde"] }
 the-markdown-commons = { path = "../the-markdown-commons", features = ["egui"] }
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde_json = { version = "1.0", features = ["preserve_order"] }
 parking_lot = "0.12"
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
@@ -20,3 +24,8 @@ egui_extras = "0.29"
 
 [lib]
 path = "src/lib.rs"
+
+[[test]]
+name = "native_smoke"
+path = "tests/native_smoke.rs"
+harness = false

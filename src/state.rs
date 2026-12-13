@@ -1,6 +1,5 @@
 //! UI-only ephemeral state. No references to providers, sessions, or domain types.
 
-use chrono::{DateTime, Utc};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Instant;

@@ -8,7 +8,7 @@ use crate::traits::{ModelCatalog, ProviderInfo, SessionView, UiActions, Workspac
 pub fn render_header(
     ui: &mut egui::Ui,
     session: Option<&Arc<dyn SessionView>>,
-    provider: &dyn ProviderInfo,
+    _provider: &dyn ProviderInfo,
     model_catalog: Option<&dyn ModelCatalog>,
     workspaces: Option<&dyn WorkspaceList>,
     actions: &mut dyn UiActions,

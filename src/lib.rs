@@ -15,6 +15,7 @@ pub mod message_list;
 pub mod side_panel;
 pub mod state;
 pub mod traits;
+mod transcript_summary;
 
 pub use dialogs::{DialogState, render_new_session_dialog, render_rename_session_dialog};
 pub use main_panel::MainPanelState;
@@ -25,7 +26,15 @@ pub use traits::*;
 
 use eframe::egui;
 use std::sync::Arc;
-use traits::{ModelCatalog, ProcessingState, ProviderInfo, SessionView, UiActions, WorkspaceList};
+
+#[cfg(test)]
+#[path = "tests/messages.rs"]
+mod message_tests;
+#[cfg(test)]
+#[path = "tests/panels.rs"]
+mod panel_tests;
+#[cfg(test)]
+mod test_support;
 
 /// Arguments needed to run the chatbot UI.
 pub struct ChatbotUiArgs<A: UiActions> {
@@ -83,6 +92,12 @@ struct ChatbotUiApp<A: UiActions> {
 
 impl<A: UiActions> eframe::App for ChatbotUiApp<A> {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.render_frame(ctx);
+    }
+}
+
+impl<A: UiActions> ChatbotUiApp<A> {
+    fn render_frame(&mut self, ctx: &egui::Context) {
         // Side panel
         side_panel::panel_config().show(ctx, |ui| {
             side_panel::render(
@@ -123,5 +138,3 @@ impl<A: UiActions> ChatbotUiApp<A> {
         self.actions.get_sessions()
     }
 }
-
-use traits::SessionListItem;

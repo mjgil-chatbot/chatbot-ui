@@ -3,7 +3,6 @@
 //! The host implements these traits for its concrete types and passes trait objects to the UI.
 
 use chrono::{DateTime, Utc};
-use egui::Vec2;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -23,6 +22,27 @@ pub trait MessageView: Send + Sync {
     fn is_user(&self) -> bool;
     fn timestamp(&self) -> DateTime<Utc>;
     fn command(&self) -> Option<&str>;
+    fn retrieved_memory(&self) -> Option<&str> {
+        None
+    }
+}
+
+impl MessageView for Arc<dyn MessageView> {
+    fn content(&self) -> &str {
+        self.as_ref().content()
+    }
+    fn is_user(&self) -> bool {
+        self.as_ref().is_user()
+    }
+    fn timestamp(&self) -> DateTime<Utc> {
+        self.as_ref().timestamp()
+    }
+    fn command(&self) -> Option<&str> {
+        self.as_ref().command()
+    }
+    fn retrieved_memory(&self) -> Option<&str> {
+        self.as_ref().retrieved_memory()
+    }
 }
 
 /// The currently loaded session, providing access to messages and metadata.
