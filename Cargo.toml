@@ -1,6 +1,6 @@
 [package]
 name = "chatbot_ui"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Standalone egui UI for the chatbot application"
 license = "0BSD"
@@ -14,7 +14,7 @@ dafny-runtime = "=0.3.1"
 egui = "0.29"
 eframe = "0.29"
 chrono = { version = "0.4", features = ["serde"] }
-the-markdown-commons = { path = "../the-markdown-commons", features = ["egui"] }
+the-markdown-commons = { git = "https://github.com/mjgil-chatbot/the-markdown-commons.git", rev = "84d8d0b99c1e88ee1adf88849ff1397534443784", features = ["egui"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }
 parking_lot = "0.12"

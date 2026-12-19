@@ -8,7 +8,7 @@
 
 - `src/message_list.rs` virtualizes the chat transcript and creates one row UI per visible message.
 - `src/message.rs` renders each message shell, including author chrome, timestamps, copy actions, and assistant markdown delegation.
-- Assistant markdown is rendered through the repo-owned `the-markdown-commons` dependency so parsing and rich-text behavior stay consistent across surfaces.
+- Assistant markdown is rendered through the shared `the-markdown-commons` dependency so parsing and rich-text behavior stay consistent across surfaces.
 - The transcript parser tracks activity blocks separately from assistant Markdown. The shared Markdown fence and prose APIs preserve the original code and link targets while the UI lays out only the visible blocks.
 - The message-list pager uses checked-in Rust generated from [the Dafny paging model](../proof/Paging.dfy). The native wrapper converts the verified bounded result into ranges consumed by the egui list.
 
@@ -20,5 +20,5 @@
 
 ## Release Packaging
 
-- The active Cargo dependency is the sibling `../the-markdown-commons` checkout. A historical vendored copy is retained under ISC with its original `THIRD_PARTY_NOTICES`; it is not the active dependency in this manifest.
-- CI validates formatting, build, and test execution with the checked-in lockfile to keep open source releases reproducible.
+- Cargo uses the immutable revision pinned in the manifest and lockfile. The upstream repository carries its ISC license and third-party notices. [Markdown Commons](https://github.com/mjgil-chatbot/the-markdown-commons)
+- CI validates formatting and builds and tests a fresh checkout with the checked-in lockfile.
