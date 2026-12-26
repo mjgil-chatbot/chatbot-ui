@@ -114,13 +114,20 @@ fn signature(
     message.content().hash(&mut hash);
     message.is_user().hash(&mut hash);
     message.timestamp().hash(&mut hash);
+    message.command().hash(&mut hash);
     message.retrieved_memory().hash(&mut hash);
     previous.and_then(|m| m.retrieved_memory()).hash(&mut hash);
     width.to_bits().hash(&mut hash);
     live.hash(&mut hash);
-    ui.text_style_height(&egui::TextStyle::Body)
-        .to_bits()
-        .hash(&mut hash);
+    for style in [
+        egui::TextStyle::Body,
+        egui::TextStyle::Monospace,
+        egui::TextStyle::Button,
+        egui::TextStyle::Small,
+        egui::TextStyle::Heading,
+    ] {
+        ui.text_style_height(&style).to_bits().hash(&mut hash);
+    }
     ui.ctx().pixels_per_point().to_bits().hash(&mut hash);
     ui.visuals().dark_mode.hash(&mut hash);
     hash.finish()
